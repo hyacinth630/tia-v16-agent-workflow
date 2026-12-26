@@ -44,6 +44,11 @@ flowchart LR
 
 Agent 会自动运行 [scripts/setup.py](./scripts/setup.py) 完成所有自动化配置，并清晰列出仅剩的手动步骤（如勾选博途 Openness 防火墙授权）。
 
+> **跨 Agent 提速建议（适配 DeepSeek Harness / WorkBuddy / Claude Code / Cursor / Codex 等）**：
+> - 仓库内置 [tia_core API 一页速查表](./skills/plc-tia-build/references/tia_core_api.md)，新 Agent 无需逐文件翻源码即可一次写出构建脚本；
+> - `tia-portal` MCP 建议采用轻量核心工具集（避免在无懒加载的 Harness 中一次性暴露 300+ 工具导致推理变慢与重试）；
+> - 阶段二构建与导入建议使用 **中档推理（Medium）**，日常只需博途工程时默认止步于双侧 0 Error 编译（不自动生成 SFC 与 Word 报告）。
+
 ---
 
 ## 手动快速上手与 1 秒离线体验

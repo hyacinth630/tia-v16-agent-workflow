@@ -31,7 +31,7 @@ description: >-
 
 ## 3. 强制前置审计（落盘前必须逐项通过）
 
-在输出确认稿或落盘 Spec 前，必须核对 [模板与指令白名单](./references/templates_whitelist.md)（模板优先查当前工作区 `templates/`，缺失回退 `templates\`）：
+在输出确认稿或落盘 Spec 前，必须核对 [模板与指令白名单](./references/templates_whitelist.md)（模板统一位于当前仓库 `templates/`）：
 
 1. **指令/控件白名单门禁**：确认全部拟用 PLC 指令与 HMI 控件均已被 20 份黄金模板（或 `tia_core.scl` 原生 SCL 路径）覆盖；3 输入加/乘与 3+ 路并联拆成两级 2 输入 `Add`/`Mul`/`O(Card=2)`。如需求超出白名单（如 `CTUD`/`CALCULATE`/`Gauge` 或 V16 Classic Openness 不支持 XML 导出的 OCX 控件 `AlarmView`/`TrendView`），立即在回复顶部醒目说明替代方案（改用 `tia_core.scl` 或手工建副画面 + `ActivateScreen` 导航按钮）或列出需补采样板，**严禁手猜 XML**。
 2. **电气与安全防坑审查**：

@@ -14,13 +14,14 @@ description: >-
 本技能统一承载 **PLC 构建（`route_b` / `route_a`）**、**Classic HMI 变量与画面生成（`hmi-build`）**、**一键全自动（`plc-auto`）** 以及 **PLCSIM 仿真缺陷闭环修复（`plc-fix`）**。
 
 > 按需加载参考手册（不要一次性读完所有文件，仅在涉及对应步骤时读取）：
-> - MCP 参数怪癖、避坑清单与黄金参考脚本索引：[MCP 与实战避坑速查](./references/mcp_and_pitfalls.md)
+> - **首次编写 `scripts/build_*.py` 必先读（替代翻源码）**：[`tia_core` API 一页速查表](./references/tia_core_api.md)（配合 `examples/demo_analog_pump/build_demo.py` 骨架一次成稿，禁止逐个翻查 `tia_core/*.py`）
+> - MCP 参数怪癖与避坑清单：[MCP 与实战避坑速查](./references/mcp_and_pitfalls.md)
 > - 涉及生成/修改 Classic HMI `/根画面` 时再读：[HMI 画面编码与导入手册](./references/hmi_screen_guide.md)
 > - 涉及环境迁移或完整历史背景时回查：`HANDOFF.md`
 
 ## 1. 资产定位与全局铁律
 
-- **资产回退与公共内核优先**：优先读当前工作区 `templates/`、`tia_core/`、`scripts/`、`build/`、`docs/`；缺失时自动回退至 `` 对应目录。**新建 `scripts/build_*.py` 时优先基于 `docs/<slug>_spec.json` 并直接 `import tia_core`**（`ProjectSpec` / `audit_cross_consistency` / `TagSpec` / `build_plc_tag_table` / `build_hmi_tag_table` / `build_iec_db_scl` / `FlgNetBuilder` / `build_ob1_xml` / `build_fb_xml` / `build_instance_db_xml` / `build_ob1_call_fb_xml` / `HmiScreenBuilder` / `hmi_preview` / `PlcSimulator` / `ScenarioSuite`），严禁继续整段拷贝 `FlgNetBuilder` / `validate_no_overlap` / `set_rich_text` 胶水代码。
+- **资产定位与公共内核优先**：统一以当前仓库根目录的 `templates/`、`tia_core/`、`scripts/`、`build/`、`docs/` 为准（全部路径由 `tia_core.config` 自动探测，严禁硬编码本机盘符）。**新建 `scripts/build_*.py` 时优先基于 `docs/<slug>_spec.json` 并直接 `import tia_core`**（查阅 [`tia_core` API 一页速查表](./references/tia_core_api.md) 一次写完），严禁继续整段拷贝 `FlgNetBuilder` / `validate_no_overlap` / `set_rich_text` 胶水代码。
 - **两阶段 Dry-Run**：所有带 `dryRun` 的 MCP 写/导/编译工具，必先 `dryRun=true` 取 `expectedPlanHash` 与 `expectedProjectFile`，再以完全一致的业务参数 `dryRun=false, confirm=true` 执行。
 - **绝对禁区**：
   1. **严禁自动调用 `SaveProject` / `SaveProjectCopy`**；
@@ -56,9 +57,9 @@ description: >-
 6. **HMI（若包含）**：同第 3 节闭环至 **0 Error**。
 
 ### 模式 C：`plc-auto` 一键全自动（自然语言直通成品）
-1. **克隆种子工程**：若未声明“在当前工程做”，运行 `python scripts\clone_seed_project.py --slug <slug> --json` 克隆 `Seed_1511C_TP700` 至 `tia_projects\auto_<slug>_<MMDD_HHMM>\Seed_1511C_TP700\`（**严禁重命名内层 `.ap16`**）；有空博途 UI 进程则 `OpenProject`，否则给出新 `.ap16` 路径等用户打开后附着。
-2. **免确认出 Spec + 静态审计**：按 `plc-spec-grill` 落盘 `docs/auto_<slug>_spec.md`（开启 `zh-CN` PLC 变量注释与程序段中文标题/注释，保留 `MB0`/`MB1`，默认 `route_a`）并跑 Python 位级重叠与白名单审计。
-3. **连续跑通**：执行 `模式 B (route_a)` → 同步 100ms HMI 变量表 → 读 [HMI 画面编码与导入手册](./references/hmi_screen_guide.md) 生成现代浅色 SCADA `/根画面` 并走 `ImportHmiScreenV16.exe` 导入编译至双侧 **0 Error**。
+1. **克隆种子工程**：若未声明“在当前工程做”，运行 `python scripts\clone_seed_project.py --slug <slug> --json` 克隆 `Seed_1511C_TP700` 至 `tia_projects\auto_<slug>_<MMDD_HHMM>\Seed_1511C_TP700\`（**严禁重命名内层 `.ap16`**）；有空博途 UI 进程则 `OpenProject`，否则给出新 `.ap16` 路径等用户打开后附着。**严禁逆向读取或分析种子工程原有的 `Main` 网络**（导出 `backup_Main.xml` 仅作备份与提取原生 `<Interface>` 头）。
+2. **免确认出 Spec + 静态审计**：按 `plc-spec-grill` 落盘 `docs/auto_<slug>_spec.json` + `docs/auto_<slug>_spec.md`（开启 `zh-CN` PLC 变量注释与程序段中文标题/注释，保留 `MB0`/`MB1`，默认 `route_a`），一次性在单一构建脚本中串联 `spec` 派生、LAD/HMI 生成、`audit_cross_consistency`、`PlcSimulator` 5 场景仿真与 `render_hmi_preview`。
+3. **连续跑通**：执行 `模式 B (route_a)` → 同步 100ms HMI 变量表 → 读 [HMI 画面编码与导入手册](./references/hmi_screen_guide.md) 生成现代浅色 SCADA `/根画面` 并走 `ImportHmiScreenV16.exe` 导入编译至双侧 **0 Error**，**随即停下交接**（未点名绝不自动跑阶段三 SFC/截图/报告）。
 
 ### 模式 D：`plc-fix` PLCSIM 仿真缺陷闭环修复
 1. 读取目标 `docs/*_spec.md`、`scripts/build_*.py` 与 [MCP 与实战避坑速查](./references/mcp_and_pitfalls.md) 精确定位根因；
@@ -73,4 +74,4 @@ description: >-
 
 ## 4. 阶段完成交接
 
-双侧 0 错误后，简明输出：新工程/备份路径、变量表与块导入清单、编译 **0 Error** 回执，并提醒用户在博途目视检查后按 `Ctrl + S` 手动保存（如需出 SFC 图、考核 Word/PDF 或完整 PLCSIM 剧本，立即移交 `plc-deliverable-pack`）。
+双侧 0 错误后**立即停止并交付**，简明输出：新工程/备份路径、变量表与块导入清单、离线 5 场景仿真与编译 **0 Error** 回执，并提醒用户在博途目视检查后按 `Ctrl + S` 手动保存。**除非用户在指令中明确点名需要 SFC 图、梯形图截图或 Word/PDF 报告，否则严禁自动进入阶段三 `plc-deliverable-pack`。**

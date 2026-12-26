@@ -53,6 +53,7 @@ python scripts/setup.py --check-only --json
    python scripts/setup.py --write-mcp --mcp-exe "<用户提供的可执行文件路径>"
    ```
    （提醒用户按其所用 IDE/Agent 将 `.mcp.json` 加载并重启 MCP 生效；首次连接博途时在 Openness 防火墙弹窗点 **“全是 / Yes to all”**。）
+   > **跨平台性能红线**：请务必使用轻量 Lite 工具集（如默认 `TiaMcp.FoundationHost.exe` 核心工具 + `CallTool`），**切勿在不支持工具懒加载的 Agent 中一次性全量挂载 300+ MCP 工具**，否则会大幅拉高每轮推理耗时并触发 API 重试。
 2. **默认种子工程**：检查 `seed_project/Seed_1511C_TP700/Seed_1511C_TP700.ap16` 是否存在。
    - 若缺失，提示用户从本仓库 GitHub Release 下载 `Seed_1511C_TP700_v1.0.0.zip` 解压至 `seed_project/Seed_1511C_TP700/`（**严禁重命名内层 `.ap16`**），或按 `HANDOFF.md` 在博途 V16 新建空白 `CPU 1511C-1 PN (MB0/MB1, DQ 0) + TP700 Comfort (HMI_连接_1)` 工程。
 
@@ -77,4 +78,5 @@ python scripts/check_env_health.py --json
 清晰汇报：
 1. 离线能力（`offline_ready`）与在线博途能力（`online_tia_ready`）状态；
 2. 单元测试与 Demo 5 场景仿真通过回执；
-3. 尚未完成的手动前置项（如有：Openness 用户组、MCP 路径、种子工程解压），以及一条可直接开干的示例指令（如：“帮我用一键全自动做一个双液位混合搅拌机控制工程”）。
+3. 尚未完成的手动前置项（如有：Openness 用户组、MCP 路径、种子工程解压），以及一条可直接开干的示例指令（如：“帮我用一键全自动做一个双液位混合搅拌机控制工程，只跑阶段二工程与编译，不生成报告和截图”）。
+4. **跨 Agent 极速执行提示**：后续接任务时直接查阅 `skills/plc-tia-build/references/tia_core_api.md`（禁止逐个翻查 `tia_core/*.py`）、严禁逆向种子工程旧 `Main`、阶段二执行推荐使用**中档推理（Medium）**并批量并行调用工具，未点名文档/截图时默认止步于双侧 0 Error 编译。
