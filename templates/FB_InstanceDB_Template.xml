@@ -1,0 +1,102 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V16" />
+  <DocumentInfo>
+    <Created>2026-12-10T04:56:44.3975917Z</Created>
+    <ExportSetting>None</ExportSetting>
+    <InstalledProducts>
+      <Product>
+        <DisplayName>Totally Integrated Automation Portal</DisplayName>
+        <DisplayVersion>V16</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>TIA Portal Version Control Interface</DisplayName>
+        <DisplayVersion>V16</DisplayVersion>
+      </OptionPackage>
+      <OptionPackage>
+        <DisplayName>TIA Portal Openness</DisplayName>
+        <DisplayVersion>V16</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>STEP 7 Professional</DisplayName>
+        <DisplayVersion>V16</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>STEP 7 Safety</DisplayName>
+        <DisplayVersion>V16</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>WinCC Professional</DisplayName>
+        <DisplayVersion>V16</DisplayVersion>
+      </Product>
+    </InstalledProducts>
+  </DocumentInfo>
+  <SW.Blocks.InstanceDB ID="0">
+    <AttributeList>
+      <InstanceOfName>FB_WashingMachine</InstanceOfName>
+      <InstanceOfType>FB</InstanceOfType>
+      <Interface><Sections xmlns="http://www.siemens.com/automation/Openness/SW/Interface/v4">
+  <Section Name="Input">
+    <Member Name="i_Start" Datatype="Bool" />
+    <Member Name="i_Stop" Datatype="Bool" />
+  </Section>
+  <Section Name="Output">
+    <Member Name="q_Fill" Datatype="Bool" />
+    <Member Name="q_Fwd" Datatype="Bool" />
+    <Member Name="q_Rev" Datatype="Bool" />
+    <Member Name="q_Drain" Datatype="Bool" />
+    <Member Name="q_Spin" Datatype="Bool" />
+    <Member Name="q_Alarm" Datatype="Bool" />
+  </Section>
+  <Section Name="InOut" />
+  <Section Name="Static">
+    <Member Name="stat_StartEdge" Datatype="Bool" />
+    <Member Name="stat_RunFlag" Datatype="Bool" />
+    <Member Name="stat_Fill" Datatype="Bool" />
+    <Member Name="stat_Fwd" Datatype="Bool" />
+    <Member Name="stat_FwdPause" Datatype="Bool" />
+    <Member Name="stat_Rev" Datatype="Bool" />
+    <Member Name="stat_RevPause" Datatype="Bool" />
+    <Member Name="stat_Drain" Datatype="Bool" />
+    <Member Name="stat_Spin" Datatype="Bool" />
+    <Member Name="stat_Alarm" Datatype="Bool" />
+    <Member Name="inst_T1" Datatype="TON_TIME" Version="1.0" />
+    <Member Name="inst_T2" Datatype="TON_TIME" Version="1.0" />
+    <Member Name="inst_T3" Datatype="TON_TIME" Version="1.0" />
+    <Member Name="inst_T4" Datatype="TON_TIME" Version="1.0" />
+    <Member Name="inst_T5" Datatype="TON_TIME" Version="1.0" />
+    <Member Name="inst_T6" Datatype="TON_TIME" Version="1.0" />
+    <Member Name="inst_T7" Datatype="TON_TIME" Version="1.0" />
+    <Member Name="inst_T8" Datatype="TON_TIME" Version="1.0" />
+    <Member Name="inst_C1" Datatype="CTU_INT" Version="1.0" Remanence="Retain" />
+    <Member Name="inst_C2" Datatype="CTU_INT" Version="1.0" Remanence="Retain" />
+  </Section>
+</Sections></Interface>
+      <Name>FB_WashingMachine_DB</Name>
+      <Number>1</Number>
+      <ProgrammingLanguage>DB</ProgrammingLanguage>
+    </AttributeList>
+    <ObjectList>
+      <MultilingualText ID="1" CompositionName="Comment">
+        <ObjectList>
+          <MultilingualTextItem ID="2" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+      <MultilingualText ID="3" CompositionName="Title">
+        <ObjectList>
+          <MultilingualTextItem ID="4" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+    </ObjectList>
+  </SW.Blocks.InstanceDB>
+</Document>

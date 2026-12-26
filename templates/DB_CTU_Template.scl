@@ -1,0 +1,11 @@
+DATA_BLOCK "{{DB_NAME}}"
+{InstructionName := 'CTU_INT';
+ LibVersion := '1.0';
+ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+CTU_INT
+
+BEGIN
+
+END_DATA_BLOCK

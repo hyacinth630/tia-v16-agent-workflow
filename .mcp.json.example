@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "tia-portal": {
+      "type": "stdio",
+      "command": "C:\\Path\\To\\TiaMcp.FoundationHost.exe",
+      "args": [
+        "--release-key",
+        "16",
+        "--tia-portal-location",
+        "C:\\Program Files\\Siemens\\Automation\\Portal V16"
+      ],
+      "env": {
+        "TiaPortalLocation": "C:\\Program Files\\Siemens\\Automation\\Portal V16"
+      }
+    }
+  }
+}

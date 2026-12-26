@@ -1,0 +1,11 @@
+DATA_BLOCK "{{DB_NAME}}"
+{InstructionName := 'TOF_TIME';
+ LibVersion := '1.0';
+ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+TOF_TIME
+
+BEGIN
+
+END_DATA_BLOCK

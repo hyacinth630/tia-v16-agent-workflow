@@ -1,0 +1,37 @@
+# Build outputs, generated demo artifacts, and runtime backups
+build/
+docs/output_*/
+examples/*/out/
+tia_projects/
+_old_drafts/
+_rendered_frames/
+
+# Local machine configs & compiled binaries (generated locally by scripts/setup.py)
+.mcp.json
+scripts/ImportHmiScreenV16.exe
+seed_project/
+*.ap16
+*.zap16
+*.als16
+
+# Agent-local installed folders
+.claude/
+.cursor/
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Editor / OS temporary files
+.vscode/
+.idea/
+*.tmp
+*.bak
+*.log
+.DS_Store
+Thumbs.db
